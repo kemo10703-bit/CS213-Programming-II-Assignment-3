@@ -1,0 +1,21 @@
+digraph UML {
+ rankdir=BT; nodesep=0.5; ranksep=0.8;
+ node [shape=record, fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=10];
+ Engine [style=filled, fillcolor="#fff2cc", label="{GameEngine\<T\>|- boardPtr : shared_ptr\<Board\<T\>\>\l- players : array\<shared_ptr\<Player\<T\>\>, 2\>\l- ui : shared_ptr\<UI\<T\>\>\l- current_turn : int\l- status : GameStatus\l- status_message : string\l|+ GameEngine(b, p, u = nullptr)\l+ get_board() : const Board\<T\>&\l+ get_current_player() : const Player\<T\>&\l+ get_status() : GameStatus\l+ get_status_message() : string\l+ submit_move(move : Move\<T\>) : bool\l+ step_ai() : bool\l+ run() : void\l}"];
+ Board [label="{«abstract»\nBoard\<T\>|# rows, columns, n_moves : int\l# board : vector\<vector\<T\>\>\l|+ update_board(move) : bool\l+ is_win(player) : bool\l+ is_lose(player) : bool\l+ is_draw(player) : bool\l+ undo_move(move) : bool\l+ clone() : unique_ptr\<Board\<T\>\>\l+ get_valid_moves(symbol) : vector\<Move\<T\>\>\l+ get_display_matrix() : matrix\l}"];
+ Player [label="{Player\<T\>|# name : string\l# symbol : T\l# type : PlayerType\l# boardPtr : const Board\<T\>* (read-only)\l|+ choose_move() : optional\<Move\<T\>\>\l+ set_board_ptr(b) : void\l}"];
+ UI [label="{«interface»\nUI\<T\>|+ display_message(msg)\l+ display_board_matrix(m)\l+ setup_players()\l+ get_human_move(player)\l}"];
+ Console [label="{ConsoleUI\<T\>|# cell_width : int\l}"];
+ Move [label="{Move\<T\>|# x, y : int\l# symbol : T\l# origin : optional\<pair\>\l}"];
+ Status [label="{«enum»\nGameStatus|IN_PROGRESS\lWIN\lLOSE\lDRAW\l}"];
+ XOBoard [label="{XOBoard|- BLANK : char\l|+ update_board(), undo_move()\l+ is_win(), is_draw()\l+ clone(), get_valid_moves()\l}"];
+ XOAI [label="{XOMinimaxPlayer|- opponent_symbol() : char\l- minimax(board, depth, isMax) : int\l|+ choose_move()\l}"];
+ XOUI [label="{XOConsoleUI|+ setup_players()\l+ get_human_move(player)\l}"];
+ Random [label="{RandomPlayer\<T\>|- rng : mt19937\l|+ choose_move()\l}"];
+ edge [arrowhead=onormal];
+ XOBoard->Board [label="<char>"]; XOAI->Player [label="<char>"]; Random->Player; XOUI->Console [label="<char>"]; Console->UI;
+ edge [arrowhead=odiamond];
+ Board->Engine [label="1"]; Player->Engine [label="2"]; UI->Engine [label="0..1"];
+ edge [dir=forward, arrowhead=vee, style=dashed, arrowtail=none, constraint=false];
+ Engine->Move [label="uses"]; Engine->Status [label="uses"];
+}
