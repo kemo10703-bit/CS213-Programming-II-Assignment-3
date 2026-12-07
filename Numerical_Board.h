@@ -27,8 +27,7 @@ public:
 	std::vector<bgf::Move<int>>get_valid_moves(int symbol)const override;
 	
 
-	bool is_win(bgf::Player<int>& player) ;
-	bool is_draw(bgf::Player<int>& player);
-	bool game_is_over(const bgf::Player<int> & player) const override;
+	bool is_win(const bgf::Player<int>& player) const override;
+	bool is_draw(const bgf::Player<int>& player) const override;
 
 };

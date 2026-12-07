@@ -75,18 +75,53 @@ std::vector<bgf::Move<int>> Numerical_Board::get_valid_moves(int symbol) const
 }
 
 
-//جزئيه بتاعتك يا مالك هتكملها من هنا  بس انا هعملك فيهم شغل مبدئي ابق احذفه
 
-//bool Numerical_Board::is_win(bgf::Player<int>* player) {
-//	(void)player;
-//	return false;
-//}
-//
-//bool Numerical_Board::is_draw(bgf::Player<int>* player) {
-//	(void)player;
-//	return false;
-//}
-//
-//bool Numerical_Board::game_is_over(bgf::Player<int>* player) {
-//	return is_win(player) || is_draw(player);
-//}
+bool Numerical_Board::is_win(const bgf::Player<int>& player) const
+{
+    (void)player; 
+
+    for (int i = 0; i < 3; ++i)
+    {
+        if (board[i][0] != 0 && board[i][1] != 0 && board[i][2] != 0)
+        {
+            if (board[i][0] + board[i][1] + board[i][2] == 15)
+            {
+                return true;
+            }
+        }
+    }
+
+    for (int j = 0; j < 3; ++j)
+    {
+        if (board[0][j] != 0 && board[1][j] != 0 && board[2][j] != 0)
+        {
+            if (board[0][j] + board[1][j] + board[2][j] == 15)
+            {
+                return true;
+            }
+        }
+    }
+
+    if (board[0][0] != 0 && board[1][1] != 0 && board[2][2] != 0)
+    {
+        if (board[0][0] + board[1][1] + board[2][2] == 15)
+        {
+            return true;
+        }
+    }
+
+    if (board[0][2] != 0 && board[1][1] != 0 && board[2][0] != 0)
+    {
+        if (board[0][2] + board[1][1] + board[2][0] == 15)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool Numerical_Board::is_draw(const bgf::Player<int>& player) const
+{
+    return (n_moves == 9 && !is_win(player));
+}
