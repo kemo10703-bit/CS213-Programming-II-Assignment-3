@@ -19,5 +19,4 @@ NAME4:         كريم محمد السيد سليمان
 FILES4:        Task1_GameEngine.pdf, MemoryXO_Game.h, MemoryXO_Game.cpp
 
 GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-3
-VIDEO_DESIGN:  
-VIDEO_GUI:     
+   
