@@ -1,0 +1,23 @@
+SECTION:       S3, S4
+
+ZIP_FILE:      A3_S3_S4_Part1_Esraa_20240454_20240330_20251304_20250490.zip
+
+ID1:           20240454
+NAME1:         مالك إسلام يحيي
+FILES1:        Task 1 PDF (Board, Move, CellPos), Numerical_Board.h, Numerical_Board.cpp
+
+ID2:           20240330
+NAME2:         لطفي ايوب لطفي عبدالمبدي
+FILES2:        Task 1 PDF (Player, RandomPlayer), Numerical_Board.h, Numerical_Board.cpp
+
+ID3:           20251304
+NAME3:         عبدالله ممدوح ابراهيم
+FILES3:        Task 1 PDF (UI, ConsoleUI), MemoryXO_Game.h, MemoryXO_Game.cpp
+
+ID4:           20250490
+NAME4:         كريم محمد السيد سليمان
+FILES4:        Task1_GameEngine.pdf, MemoryXO_Game.h, MemoryXO_Game.cpp
+
+GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-3
+VIDEO_DESIGN:  
+VIDEO_GUI:     
