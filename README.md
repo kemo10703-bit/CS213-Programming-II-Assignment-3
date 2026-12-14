@@ -6,12 +6,14 @@ A C++ board-games project built around the reusable `BoardGame_Framework.h`.
 1. Classic X-O (3x3)
 2. Memory Tic-Tac-Toe
 3. Numerical Tic-Tac-Toe
+4. Misère Tic-Tac-Toe
+5. Diamond Tic-Tac-Toe
 
 ## Build and run
 Compile the source files together with a C++17-compatible compiler:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -pedantic main.cpp XO_Game.cpp MemoryXO_Game.cpp Numerical_Board.cpp -o board_games
+g++ -std=c++17 -Wall -Wextra -pedantic main.cpp XO_Game.cpp MemoryXO_Game.cpp Numerical_Board.cpp MisereTicTacToe.cpp DiamondTicTacToe.cpp -o board_games
 ./board_games
 ```
 

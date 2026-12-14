@@ -17,7 +17,7 @@ FILES3:        Task 1 (UI, ConsoleUI); MemoryXO_Game.h, MemoryXO_Game.cpp
 
 ID4:           20250490
 NAME4:         كريم محمد السيد سليمان
-FILES4:        Task 1 (GameEngine + XO classes); Task1_GameEngine.pdf, GameEngine_UML.png, uml.dot; MemoryXO_Game.h, MemoryXO_Game.cpp
+FILES4:        Task 1 (GameEngine + XO classes); Task1_GameEngine.pdf, GameEngine_UML.png, uml.dot; MemoryXO_Game.h, MemoryXO_Game.cpp; MisereTicTacToe.h, MisereTicTacToe.cpp; DiamondTicTacToe.h, DiamondTicTacToe.cpp
 
 GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-3
 
