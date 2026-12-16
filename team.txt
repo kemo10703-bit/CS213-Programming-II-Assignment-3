@@ -6,18 +6,37 @@ ZIP_FILE:      A3_S3_S4_Part1_Esraa_20240454_20240330_20251304_20250490.zip
 ID1:           20240454
 NAME1:         مالك إسلام يحيي
 FILES1:        Task 1 (Board, Move, CellPos); Numerical_Board.h, Numerical_Board.cpp
+TASKS1:
+               - تنفيذ لعبة 5x5 Tic-Tac-Toe
+               - تنفيذ لعبة Word Tic-Tac-Toe
+               - تجهيز شرح اللعبتين والـ screenshots الخاصة بيهم في التقرير
 
 ID2:           20251304
 NAME2:         لطفي ايوب لطفي عبدالمبدي
 FILES2:        Task 1 (Player, RandomPlayer); Numerical_Board.h, Numerical_Board.cpp
+TASKS2:
+               - تنفيذ لعبة 4x4 Tic-Tac-Toe
+               - تنفيذ لعبة Pyramid Tic-Tac-Toe
+               - تجهيز شرح اللعبتين والـ screenshots الخاصة بيهم في التقرير
 
 ID3:           20240330
 NAME3:         عبدالله ممدوح ابراهيم
 FILES3:        Task 1 (UI, ConsoleUI); MemoryXO_Game.h, MemoryXO_Game.cpp,SUS_GAME.cpp,SUS_GAME.h,FourInRow.CPP,FourInROW.h
+TASKS3:
+               - تنفيذ لعبة SUS
+               - تنفيذ لعبة Four-in-a-row
+               - تجهيز شرح اللعبتين والـ screenshots الخاصة بيهم في التقرير
 
 ID4:           20250490
 NAME4:         كريم محمد السيد سليمان
 FILES4:        Task 1 (GameEngine + XO classes); Task1_GameEngine.pdf, GameEngine_UML.png, uml.dot; MemoryXO_Game.h, MemoryXO_Game.cpp; MisereTicTacToe.h, MisereTicTacToe.cpp; DiamondTicTacToe.h, DiamondTicTacToe.cpp
+TASKS4:
+               - تنفيذ لعبة Misère Tic-Tac-Toe
+               - تنفيذ لعبة Diamond Tic-Tac-Toe
+               - تجهيز شرح اللعبتين والـ screenshots الخاصة بيهم في التقرير
+               - تجميع وتنسيق التقرير النهائي من أجزاء الأعضاء
+               - تجميع الألعاب في الـ main.cpp Menu النهائي بالتعاون مع باقي الأعضاء
+               - قيادة تجهيز فيديو المشروع (6–10 دقائق) وشرح الفيديو
 
 GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-3
 
