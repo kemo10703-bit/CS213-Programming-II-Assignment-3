@@ -13,7 +13,7 @@ FILES2:        Task 1 (Player, RandomPlayer); Numerical_Board.h, Numerical_Board
 
 ID3:           20240330
 NAME3:         عبدالله ممدوح ابراهيم
-FILES3:        Task 1 (UI, ConsoleUI); MemoryXO_Game.h, MemoryXO_Game.cpp
+FILES3:        Task 1 (UI, ConsoleUI); MemoryXO_Game.h, MemoryXO_Game.cpp,SUS_GAME.cpp,SUS_GAME.h,FourInRow.CPP,FourInROW.h
 
 ID4:           20250490
 NAME4:         كريم محمد السيد سليمان
