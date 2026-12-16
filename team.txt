@@ -23,5 +23,4 @@ GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-
 
 VIDEO_LINK:    https://drive.google.com/file/d/1oblyDIVcSAzLioDzxXlmQV83cZowyT5Y/view?usp=sharing
 
-VIDEO_DESIGN:
 VIDEO_GUI:
