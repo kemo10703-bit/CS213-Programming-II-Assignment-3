@@ -18,6 +18,7 @@ public:
     bool is_lose(const Player<char>& player) const override;
     bool is_draw(const Player<char>& player) const override;
     vector<Move<char>> get_valid_moves(char symbol) const override;
+    bool undo_move(const Move<char>& move) override;
 };
 
 class UI5x5 : public ConsoleUI<char> {

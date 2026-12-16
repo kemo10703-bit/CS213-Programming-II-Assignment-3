@@ -167,3 +167,23 @@ bool TicTacToe4x4::game_is_over(const bgf::Player<char>& player) const
 {
 	return is_win(player) || is_draw(player);
 }
+
+bool TicTacToe4x4::undo_move(const bgf::Move<char>& move)
+{
+	if (!move.has_origin())
+	{
+		return false;
+	}
+	int x = move.get_x();
+	int y = move.get_y();
+	int fx = move.get_from_x().value();
+	int fy = move.get_from_y().value();
+	if (!in_bounds(fx, fy) || !in_bounds(x, y) || board[x][y] != move.get_symbol() || board[fx][fy] != blank_symbol)
+	{
+		return false;
+	}
+	board[fx][fy] = move.get_symbol();
+	board[x][y] = blank_symbol;
+	--n_moves;
+	return true;
+}

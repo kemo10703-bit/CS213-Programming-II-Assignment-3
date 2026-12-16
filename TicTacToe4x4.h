@@ -9,6 +9,7 @@ public:
 	TicTacToe4x4();
 	
 	bool update_board(const bgf::Move<char>& move) override;
+	bool undo_move(const bgf::Move<char>& move) override;
 	bool is_win(const bgf::Player<char>& player)const override;
 	bool is_draw(const bgf::Player<char>& player)const override;
 	bool game_is_over(const bgf::Player<char>& player)const override;

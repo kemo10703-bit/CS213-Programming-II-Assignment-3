@@ -1,4 +1,5 @@
 #include "WordTicTacToe.h"
+#include "SmartAIFactory.h"
 #include <fstream>
 #include <cctype>
 
@@ -79,6 +80,8 @@ array<shared_ptr<Player<char>>, 2> WordUI::setup_players() {
 
         if (type == PlayerType::HUMAN)
             players[i] = make_shared<Player<char>>(name, sym[i], PlayerType::HUMAN);
+        else if (type == PlayerType::AI)
+            players[i] = smart::word(name, sym[i]);
         else
             players[i] = make_shared<RandomPlayer<char>>(name, sym[i]);
     }
@@ -95,4 +98,13 @@ optional<Move<char>> WordUI::get_human_move(const Player<char>& player) {
         return nullopt;
     }
     return Move<char>(x, y, letter);
+}
+
+bool WordBoard::undo_move(const Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    if (!in_bounds(x, y) || board[x][y] == ' ') return false;
+    board[x][y] = ' ';
+    n_moves--;
+    return true;
 }

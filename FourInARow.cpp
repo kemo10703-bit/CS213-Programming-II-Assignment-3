@@ -1,4 +1,5 @@
 #include "FourInARow.h"
+#include "SmartAIFactory.h"
 #include <iostream>
 #include <limits>
 
@@ -128,19 +129,23 @@ FourInARowUI::setup_players() {
         std::cout << "Choose player type:\n";
         std::cout << "1. Human\n";
         std::cout << "2. Random Computer\n";
+        std::cout << "3. Smart AI\n";
         std::cout << "Your choice: ";
 
         while (!(std::cin >> choice) ||
-            choice < 1 || choice > 2) {
+            choice < 1 || choice > 3) {
 
             std::cin.clear();
             std::cin.ignore(
                 std::numeric_limits<std::streamsize>::max(), '\n');
 
-            std::cout << "Please enter 1 or 2: ";
+            std::cout << "Please enter 1, 2 or 3: ";
         }
 
-        if (choice == 2) {
+        if (choice == 3) {
+            players[i] = smart::four_in_a_row(name, symbol);
+        }
+        else if (choice == 2) {
             players[i] =
                 std::make_shared<bgf::RandomPlayer<char>>(
                     name, symbol);

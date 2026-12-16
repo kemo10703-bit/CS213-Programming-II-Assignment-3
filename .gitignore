@@ -5,3 +5,7 @@ Release/
 *.exe
 *.obj
 *.zip
+
+build/
+*.pdb
+*.ilk

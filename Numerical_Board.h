@@ -25,6 +25,7 @@ public:
 	Numerical_Board();
 	bool update_board(const bgf::Move<int>& move)override;
 	std::vector<bgf::Move<int>>get_valid_moves(int symbol)const override;
+	bool undo_move(const bgf::Move<int>& move)override;
 	
 
 	bool is_win(const bgf::Player<int>& player) const override;

@@ -106,3 +106,32 @@ bool PyramidTicTacToe::is_draw(const bgf::Player<char>& player)const
 	}
 	return true;
 }
+
+bool PyramidTicTacToe::undo_move(const bgf::Move<char>& move)
+{
+	int x = move.get_x();
+	int y = move.get_y();
+	if (!is_valid_cell(x, y) || board[x][y] == blank_symbol)
+	{
+		return false;
+	}
+	board[x][y] = blank_symbol;
+	--n_moves;
+	return true;
+}
+
+std::vector<bgf::Move<char>> PyramidTicTacToe::get_valid_moves(char symbol) const
+{
+	std::vector<bgf::Move<char>> moves;
+	for (int r = 0; r < rows; ++r)
+	{
+		for (int c = 0; c < columns; ++c)
+		{
+			if (is_valid_cell(r, c) && board[r][c] == blank_symbol)
+			{
+				moves.emplace_back(r, c, symbol);
+			}
+		}
+	}
+	return moves;
+}

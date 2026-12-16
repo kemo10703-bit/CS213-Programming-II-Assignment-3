@@ -1,4 +1,5 @@
 #include "SUS_GAME.h"
+#include "SmartAIFactory.h"
 #include <iostream>
 
 using namespace std;
@@ -167,22 +168,19 @@ SUSConsoleUI::SUSConsoleUI() : ConsoleUI<char>(3) {
 
 array<shared_ptr<bgf::Player<char>>, 2>
 SUSConsoleUI::setup_players() {
-    string name1, name2;
-
-    cout << "Enter Player 1 name: ";
-    cin >> name1;
-
-    cout << "Enter Player 2 name: ";
-    cin >> name2;
-
-    return {
-        make_shared<bgf::Player<char>>(
-            name1, 'S', bgf::PlayerType::HUMAN
-        ),
-        make_shared<bgf::Player<char>>(
-            name2, 'U', bgf::PlayerType::HUMAN
-        )
+    auto create = [this](const string& label, char symbol) -> shared_ptr<bgf::Player<char>> {
+        string name = prompt_player_name(label);
+        switch (prompt_player_type(label)) {
+        case bgf::PlayerType::RANDOM:
+            return make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+            return smart::sus(name, symbol);
+        default:
+            return make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        }
     };
+
+    return { create("Player 1", 'S'), create("Player 2", 'U') };
 }
 
 optional<bgf::Move<char>>

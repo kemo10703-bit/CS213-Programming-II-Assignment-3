@@ -10,6 +10,9 @@
 #include "PyramidTicTacToe.h"
 #include "TicTacToe5x5.h"
 #include "WordTicTacToe.h"
+#include "TicTacToe4x4UI.h"
+#include "PyramidUI.h"
+#include "SmartAIFactory.h"
 
 #include <iostream>
 #include <memory>
@@ -24,7 +27,16 @@ public:
             std::string name;
             std::cout << "Enter Player " << (i + 1) << " name: ";
             std::getline(std::cin >> std::ws, name);
-            players[i] = std::make_shared<bgf::Player<int>>(name, 0, bgf::PlayerType::HUMAN);
+            switch (prompt_player_type("Player " + std::to_string(i + 1))) {
+            case bgf::PlayerType::RANDOM:
+                players[i] = std::make_shared<bgf::RandomPlayer<int>>(name, 0);
+                break;
+            case bgf::PlayerType::AI:
+                players[i] = smart::numerical(name);
+                break;
+            default:
+                players[i] = std::make_shared<bgf::Player<int>>(name, 0, bgf::PlayerType::HUMAN);
+            }
         }
         return players;
     }
@@ -38,60 +50,6 @@ public:
             return std::nullopt;
         }
         return bgf::Move<int>(row, column, number);
-    }
-};
-
-class FourByFourConsoleUI : public bgf::ConsoleUI<char> {
-public:
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override {
-        std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-        for (int i = 0; i < 2; ++i) {
-            std::string name;
-            char symbol = (i == 0) ? 'X' : 'O';
-            std::cout << "Enter Player " << symbol << " name: ";
-            std::getline(std::cin >> std::ws, name);
-            players[i] = std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
-        }
-        return players;
-    }
-
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override {
-        int fromRow, fromCol, toRow, toCol;
-        std::cout << player.get_name() << " (" << player.get_symbol()
-                  << "), enter FROM row/column then TO row/column (0-3): ";
-        if (!(std::cin >> fromRow >> fromCol >> toRow >> toCol)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            return std::nullopt;
-        }
-        return bgf::Move<char>(toRow, toCol, player.get_symbol(), fromRow, fromCol);
-    }
-};
-
-class PyramidConsoleUI : public bgf::ConsoleUI<char> {
-public:
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override {
-        std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-        for (int i = 0; i < 2; ++i) {
-            std::string name;
-            char symbol = (i == 0) ? 'X' : 'O';
-            std::cout << "Enter Player " << symbol << " name: ";
-            std::getline(std::cin >> std::ws, name);
-            players[i] = std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
-        }
-        return players;
-    }
-
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override {
-        int row, col;
-        std::cout << player.get_name() << " (" << player.get_symbol()
-                  << "), enter row and column (0-2; use only existing pyramid cells): ";
-        if (!(std::cin >> row >> col)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            return std::nullopt;
-        }
-        return bgf::Move<char>(row, col, player.get_symbol());
     }
 };
 
@@ -160,7 +118,7 @@ void play_four_in_a_row() {
 }
 
 void play_4x4() {
-    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto ui = std::make_shared<TicTacToe4x4UI>();
     auto board = std::make_shared<TicTacToe4x4>();
     auto players = ui->setup_players();
     std::cout << "\nMove a piece one square up, down, left, or right into an empty cell.\n";
@@ -169,7 +127,7 @@ void play_4x4() {
 }
 
 void play_pyramid() {
-    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto ui = std::make_shared<PyramidUI>();
     auto board = std::make_shared<PyramidTicTacToe>();
     auto players = ui->setup_players();
     std::cout << "\nEnter coordinates only for playable cells in the pyramid.\n";

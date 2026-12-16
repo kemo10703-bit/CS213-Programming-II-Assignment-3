@@ -1,4 +1,5 @@
 #include "TicTacToe5x5.h"
+#include "SmartAIFactory.h"
 
 Board5x5::Board5x5() : Board<char>(5, 5, ' ') {}
 
@@ -99,6 +100,8 @@ array<shared_ptr<Player<char>>, 2> UI5x5::setup_players() {
 
         if (type == PlayerType::HUMAN)
             players[i] = make_shared<Player<char>>(name, sym[i], PlayerType::HUMAN);
+        else if (type == PlayerType::AI)
+            players[i] = smart::five_by_five(name, sym[i]);
         else
             players[i] = make_shared<RandomPlayer<char>>(name, sym[i]);
     }
@@ -114,4 +117,13 @@ optional<Move<char>> UI5x5::get_human_move(const Player<char>& player) {
         return nullopt;
     }
     return Move<char>(x, y, player.get_symbol());
+}
+
+bool Board5x5::undo_move(const Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    if (!in_bounds(x, y) || board[x][y] == ' ') return false;
+    board[x][y] = ' ';
+    n_moves--;
+    return true;
 }

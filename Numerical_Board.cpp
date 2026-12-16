@@ -125,3 +125,17 @@ bool Numerical_Board::is_draw(const bgf::Player<int>& player) const
 {
     return (n_moves == 9 && !is_win(player));
 }
+bool Numerical_Board::undo_move(const bgf::Move<int>& move)
+{
+	int x = move.get_x();
+	int y = move.get_y();
+	int num = move.get_symbol();
+	if (!in_bounds(x, y) || num < 1 || num > 9 || board[x][y] != num)
+	{
+		return false;
+	}
+	board[x][y] = 0;
+	used_numbers[num] = false;
+	--n_moves;
+	return true;
+}
