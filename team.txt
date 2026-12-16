@@ -21,5 +21,7 @@ FILES4:        Task 1 (GameEngine + XO classes); Task1_GameEngine.pdf, GameEngin
 
 GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-3
 
+VIDEO_LINK:    https://drive.google.com/file/d/1oblyDIVcSAzLioDzxXlmQV83cZowyT5Y/view?usp=sharing
+
 VIDEO_DESIGN:
 VIDEO_GUI:
