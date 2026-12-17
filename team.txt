@@ -37,7 +37,7 @@ TASKS4:
                - تجميع وتنسيق التقرير النهائي من أجزاء الأعضاء
                - تجميع الألعاب في الـ main.cpp Menu النهائي بالتعاون مع باقي الأعضاء
                - قيادة تجهيز فيديو المشروع (6–10 دقائق) وشرح الفيديو
-
+               -  عمل ال GUI + SMART Ai (BONUS)
 GITHUB:        https://github.com/kemo10703-bit/CS213-Programming-II-Assignment-3
 
 VIDEO_LINK:    https://drive.google.com/file/d/1oblyDIVcSAzLioDzxXlmQV83cZowyT5Y/view?usp=sharing
